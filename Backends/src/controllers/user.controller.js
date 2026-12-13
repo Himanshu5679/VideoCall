@@ -38,7 +38,7 @@ const register = async(req, res) => {
     try{
         const existingUser = await User.findOne({ username });
         if (existingUser) {
-            return res.status(httpStatus.FOUND).json({ message: "User already exists" });
+            return res.status(httpStatus.CONFLICT).json({ message: "User already exists" });
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
@@ -54,19 +54,30 @@ const register = async(req, res) => {
         res.status(httpStatus.CREATED).json({ message: "User Registered" })
 
     }catch (e){
-         res.json({message:`Something wwrong ${e}`})
+         res.status(500).json({message:`Something went wrong ${e}`})
     }
 }
 
+// const getUserHistory = async (req, res) => {
+//     const { token } = req.query;
+
+//     try {
+//         const user = await User.findOne({ token: token });
+//         const meetings = await Meeting.find({ user_id: user.username })
+//         res.json(meetings)
+//     } catch (e) {
+//         res.json({ message: `Something went wrong ${e}` })
+//     }
+// }
 const getUserHistory = async (req, res) => {
     const { token } = req.query;
-
     try {
-        const user = await User.findOne({ token: token });
-        const meetings = await Meeting.find({ user_id: user.username })
-        res.json(meetings)
+        const user = await User.findOne({ token });
+        if (!user) return res.status(httpStatus.UNAUTHORIZED).json({ message: "Invalid token" });
+        const meetings = await Meeting.find({ user_id: user.username }).sort({ date: -1 });
+        res.json(meetings);
     } catch (e) {
-        res.json({ message: `Something went wrong ${e}` })
+        res.status(500).json({ message: `Something went wrong ${e}` });
     }
 }
 

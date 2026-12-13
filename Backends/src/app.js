@@ -37,3 +37,5 @@ const start = async ()=>{
 }
 
 start();
+
+//npm run dev --to start the backend server
