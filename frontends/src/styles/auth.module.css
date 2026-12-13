@@ -1,0 +1,35 @@
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    padding: 24px;
+    box-sizing: border-box;
+    background:
+        linear-gradient(135deg, rgba(11, 18, 48, 0.75), rgba(27, 42, 107, 0.6)),
+        url("https://images.unsplash.com/photo-1747985323857-5c1c16b2ac47?w=1920&auto=format&fit=crop&q=80") center / cover no-repeat,
+        #0b1230;
+}
+
+/* Left side */
+.hero { max-width: 460px; color: #fff; text-align: left; }
+.hero h1 { font-size: 2.6rem; line-height: 1.15; margin: 0 0 12px; }
+.hero h1 span { color: #ff9839; }
+.hero p { margin: 0 0 24px; color: #c9d1f5; font-size: 1.05rem; }
+.hero img { max-width: 100%; max-height: 360px; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4)); }
+
+/* Card */
+.card { width: 100%; max-width: 420px; background: rgba(255, 255, 255, 0.97); border-radius: 20px; padding: 28px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); text-align: left; }
+.brand { display: flex; align-items: center; gap: 8px; color: #2f6bff; font-weight: 700; cursor: pointer; margin-bottom: 18px; }
+.title { margin: 0; font-size: 1.6rem; color: #1a2250; }
+.sub { margin: 4px 0 16px; color: #667; }
+.tabs { margin-bottom: 18px; }
+.form { display: flex; flex-direction: column; gap: 14px; }
+.switch { text-align: center; margin: 18px 0 0; color: #667; }
+.switch span { color: #2f6bff; font-weight: 600; cursor: pointer; }
+
+@media (max-width: 900px) {
+    .hero { display: none; }
+    .page { gap: 0; }
+}

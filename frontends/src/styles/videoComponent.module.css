@@ -1,0 +1,90 @@
+.topBar { position: absolute; top: 14px; left: 20px; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 6px 14px; border-radius: 999px; background: rgba(20, 26, 52, 0.8); color: #fff; }
+.code { font-weight: 700; letter-spacing: .5px; }
+.timer { font-variant-numeric: tabular-nums; opacity: .85; padding-left: 10px; border-left: 1px solid rgba(255,255,255,.3); }
+
+
+/* speaking highlight, avatar, name tag */
+.speaking { box-shadow: 0 0 0 3px #34d27b, 0 0 18px rgba(52, 210, 123, 0.55); }
+.avatar { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #151b33; }
+.avatar span { width: 84px; height: 84px; border-radius: 50%; background: #2f6bff; color: #fff; font-size: 2.4rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.nameTag { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 0.85rem; }
+.handBadge { position: absolute; top: 10px; right: 10px; font-size: 1.4rem; background: rgba(0, 0, 0, 0.55); border-radius: 50%; padding: 4px 8px; }
+
+/* panel tabs + people */
+.tabsRow { display: flex; gap: 6px; }
+.tabBtn { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; color: #667; }
+.tabOn { background: #e8eeff; color: #2f6bff; }
+.people { flex: 1; overflow-y: auto; padding: 10px 14px; }
+.person { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f2f8; }
+.pAvatar { width: 34px; height: 34px; border-radius: 50%; background: #2f6bff; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.pName { flex: 1; }
+
+/* emoji tray + floating reactions */
+.emojiTray { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px 12px; background: rgba(20, 26, 52, 0.92); border-radius: 999px; }
+.emojiTray button { border: 0; background: transparent; font-size: 1.6rem; cursor: pointer; transition: transform .15s; }
+.emojiTray button:hover { transform: scale(1.3); }
+.reactionLayer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
+.reaction { position: absolute; bottom: 110px; display: flex; flex-direction: column; align-items: center; animation: floatUp 3s ease-out forwards; }
+.reaction span { font-size: 2.4rem; }
+.reaction small { color: #fff; background: rgba(0, 0, 0, 0.5); padding: 1px 8px; border-radius: 8px; }
+@keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-320px); opacity: 0; } }
+
+@media (max-width: 700px) {
+    .buttonContainers { gap: 4px; padding: 6px 8px; }
+    .ctrl { width: 36px; height: 36px; }
+    .ctrl svg { font-size: 1.2rem; }
+}
+
+/* ---------- Lobby ---------- */
+.lobby { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0b1230 0%, #1b2a6b 100%); padding: 16px; }
+.lobbyCard { width: 100%; max-width: 520px; background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+.lobbyTitle { margin: 0; font-size: 1.6rem; }
+.lobbySub { margin: 4px 0 18px; color: #667; }
+.lobbyPreview { background: #000; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; }
+.lobbyPreview video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.lobbyForm { display: flex; gap: 10px; margin-top: 18px; }
+
+/* ---------- Call screen ---------- */
+.meetVideoContainer { position: relative; height: 100vh; display: flex; background: #0b1020; overflow: hidden; }
+.stage { position: relative; flex: 1; min-width: 0; padding: 60px 12px 96px; display: flex; }
+.conferenceView { flex: 1; display: grid; gap: 10px; grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+.conferenceView[data-count="2"],
+.conferenceView[data-count="3"],
+.conferenceView[data-count="4"] { grid-template-columns: 1fr 1fr; }
+.tile { position: relative; background: #151b33; border-radius: 16px; overflow: hidden; min-height: 0; }
+.tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.waiting { display: flex; align-items: center; justify-content: center; color: #8c96c4; font-size: 1.1rem; background: #121830; border-radius: 16px; }
+.meetUserVideo { position: absolute; right: 24px; bottom: 108px; width: 220px; max-width: 30vw; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; border: 2px solid rgba(255, 255, 255, 0.85); background: #000; transform: scaleX(-1); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); z-index: 2; }
+
+/* ---------- Controls ---------- */
+.buttonContainers { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 10px 18px; background: rgba(20, 26, 52, 0.85); backdrop-filter: blur(8px); border-radius: 999px; z-index: 5; }
+.ctrl { width: 48px; height: 48px; color: #fff !important; background: rgba(255, 255, 255, 0.12) !important; }
+.ctrl:hover { background: rgba(255, 255, 255, 0.22) !important; }
+.ctrl svg { font-size: 1.5rem; }
+.off { background: #d93636 !important; }
+.active { background: #2f6bff !important; }
+.end { background: #e53935 !important; }
+.end:hover { background: #c62828 !important; }
+
+/* ---------- Chat (side panel, no overlap) ---------- */
+.chatRoom { width: 340px; max-width: 90vw; height: 100%; background: #fff; display: flex; flex-direction: column; z-index: 4; }
+.chatHeader { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #eceef5; }
+.chatHeader h3 { margin: 0; }
+.chattingDisplay { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.noMsg { color: #99a; text-align: center; margin-top: 40px; }
+.msg { align-self: flex-start; max-width: 85%; background: #f0f2fa; border-radius: 12px 12px 12px 2px; padding: 8px 12px; }
+.msg p { margin: 2px 0 0; word-break: break-word; }
+.msg.mine { align-self: flex-end; background: #2f6bff; color: #fff; border-radius: 12px 12px 2px 12px; }
+.msgSender { font-size: 0.72rem; font-weight: 700; opacity: 0.7; }
+.chattingArea { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-top: 1px solid #eceef5; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+    .conferenceView[data-count="2"],
+    .conferenceView[data-count="3"],
+    .conferenceView[data-count="4"] { grid-template-columns: 1fr; }
+    .chatRoom { position: absolute; right: 0; top: 0; width: 100%; max-width: 100%; }
+    .meetUserVideo { width: 120px; bottom: 100px; right: 12px; }
+    .buttonContainers { gap: 8px; padding: 8px 12px; }
+    .ctrl { width: 42px; height: 42px; }
+}
